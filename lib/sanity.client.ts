@@ -89,11 +89,8 @@ export async function getPostAndMoreStories(
 
 // Support Articles
 
-export async function getDocBySlug(slug: string): Promise<DocArticle> {
-  if (client) {
-    return (await client.fetch(docBySlugQuery, { slug })) || ({} as any)
-  }
-  return {} as any
+export async function getDocBySlug(slug: string): Promise<DocArticle | null> {
+  return client ? await client.fetch<DocArticle | null>(docBySlugQuery, { slug }) : null
 }
 
 export async function getAllDocsSlugs(): Promise<Pick<DocArticle, 'slug'>[]> {
