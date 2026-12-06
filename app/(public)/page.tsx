@@ -4,13 +4,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 async function getGitHubStars(): Promise<string | null> {
+  const token = process.env.GITHUB_ACCESS_TOKEN
+  if (!token) return null
+
   try {
     const response = await fetch(
       'https://api.github.com/repos/shadcn/taxonomy',
       {
         headers: {
           Accept: 'application/vnd.github+json',
-          Authorization: `Bearer ${process.env.GITHUB_ACCESS_TOKEN}`,
+          Authorization: `Bearer ${token}`,
         },
         next: {
           revalidate: 60,
@@ -165,7 +168,7 @@ export default async function IndexPage() {
         <div className="mx-auto flex flex-col gap-4 md:max-w-[52rem]">
           <p className="max-w-[85%] leading-normal text-slate-700 sm:text-lg sm:leading-7">
             Taxonomy also includes a blog and a full-featured documentation site
-            built using Contentlayer and MDX.
+            built using Sanity and Portable Text.
           </p>
         </div>
       </section>

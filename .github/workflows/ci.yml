@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  example-app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXTAUTH_URL: http://127.0.0.1:39871
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:39871
+      NEXTAUTH_SECRET: fixture-only-no-production-key
+      DATABASE_URL: mysql://fixture:fixture@127.0.0.1:9/fixture
+      STRIPE_API_KEY: sk_test_fixture
+      POSTMARK_API_TOKEN: fixture-not-a-token
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --no-fund
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run type-check
+      - run: bash scripts/guest-routing.sh

@@ -40,7 +40,7 @@ A few people have asked me to turn this into a starter. I think we could do that
 - ORM using **Prisma**
 - Database on **PlanetScale**
 - UI Components built using **Radix UI**
-- Documentation and blog using **MDX** and **Contentlayer**
+- Documentation and blog using **Sanity** and **Portable Text**
 - Subscriptions using **Stripe**
 - Styled using **Tailwind CSS**
 - Validations using **Zod**
@@ -72,10 +72,12 @@ If you have some suggestions, feel free to create an issue.
 
 ## Running Locally
 
-1. Install dependencies using pnpm:
+Use Node.js 22 (see `.nvmrc`).
+
+1. Install dependencies with npm, the package manager used in CI:
 
 ```sh
-pnpm install
+npm ci
 ```
 
 2. Copy `.env.example` to `.env.local` and update the variables.
@@ -87,8 +89,15 @@ cp .env.example .env.local
 3. Start the development server:
 
 ```sh
-pnpm dev
+npm run dev
 ```
+
+## Checks
+
+Run `npm test` for the Draft Mode regression tests. GitHub CI also lints,
+builds, and checks guest access and missing-CMS behavior using the local
+fixture settings in `.github/workflows/ci.yml`. These checks do not require
+live CMS, email, or payment credentials.
 
 ## License
 

@@ -46,10 +46,10 @@ export default async function DocPage(props: DocPageProps) {
   const slug = params?.slug || ''
   /* load docs from slug */
   const doc = await getDocBySlug(slug)
-  const outline = parseOutline(doc.content)
-  if (!doc) {
+  if (!doc || !Array.isArray(doc.content)) {
     notFound()
   }
+  const outline = parseOutline(doc.content)
 
   // const toc = await getTableOfContents(doc.body.raw)
 
